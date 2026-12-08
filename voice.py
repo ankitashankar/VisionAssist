@@ -1,9 +1,18 @@
-import win32com.client
-import time
 
-speaker = win32com.client.Dispatch("SAPI.SpVoice")
+import pythoncom
+import win32com.client
+
 
 def speak(message):
-    print("Speaking:", message)
-    speaker.Speak(message)
-    time.sleep(0.3)
+    pythoncom.CoInitialize()
+
+    try:
+        speaker = win32com.client.Dispatch("SAPI.SpVoice")
+        print("Speaking:", message)
+        speaker.Speak(str(message))
+
+    except Exception as e:
+        print("Voice error:", e)
+
+    finally:
+        pythoncom.CoUninitialize()
