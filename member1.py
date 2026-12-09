@@ -47,7 +47,9 @@ def detect_objects(frame):
         detected_objects.append({
             "name": object_name,
             "position": position,
-            "confidence": confidence
+            "confidence": confidence,
+            "box": (x1, y1, x2, y2),
+            "frame_h": height
         })
 
         # Draw bounding box
